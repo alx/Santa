@@ -51,7 +51,15 @@ friends:
     img: marin.svg
     openingCode: 6029
     message: "Joyeux Noël Marin !"
-    gifts: []
+    gifts:
+      - slug: "into-the-wild"
+        name: "Into the Wild"
+        description: "Aventure · 2007 · Sean Penn"
+        link: "https://www.justwatch.com/us/movie/into-the-wild"
+        trailer: "https://www.youtube.com/watch?v=XZG1FzyB8DI"
+        poster: "into-the-wild.jpg"
+        wrap: "wrap-9.png"
+        isOpened: false
 
   - id: sandrine
     name: Sandrine
