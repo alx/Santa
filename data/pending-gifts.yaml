@@ -29,3 +29,11 @@ pending_gifts:
     poster: "castaway-on-the-moon.jpg"
     wrap: "wrap-12.png"
     isOpened: false
+  - slug: marble-sculpting-robots
+    name: "Robots sculpt marble in Italy"
+    description: "Reportage · 60 Minutes (2024)"
+    link: "https://youtu.be/_VlkMuo2Zcs"
+    trailer: "https://youtu.be/_VlkMuo2Zcs"
+    poster: "marble-sculpting-robots.jpg"
+    wrap: "wrap-3.png"
+    isOpened: false

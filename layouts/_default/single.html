@@ -46,8 +46,8 @@
           <h3>{{ .name }}</h3>
           {{ with .description }}<p class="gift-description">{{ . }}</p>{{ end }}
           <div class="gift-actions">
-            {{ if .trailer }}<a class="gift-link" href="{{ .trailer }}" target="_blank" rel="noopener">▶ Bande-annonce</a>{{ end }}
-            {{ if .link }}<a class="gift-link gift-link-secondary" href="{{ .link }}" target="_blank" rel="noopener">Ouvrir le lien →</a>{{ end }}
+            {{ if .trailer }}<a class="gift-link" href="{{ .trailer }}" target="_blank" rel="noopener">{{ if and .link (eq .trailer .link) }}▶ Voir la vidéo{{ else }}▶ Bande-annonce{{ end }}</a>{{ end }}
+            {{ if and .link (ne .link .trailer) }}<a class="gift-link gift-link-secondary" href="{{ .link }}" target="_blank" rel="noopener">Ouvrir le lien →</a>{{ end }}
           </div>
         </div>
         {{ end }}
