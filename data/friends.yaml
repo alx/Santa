@@ -23,7 +23,15 @@ friends:
     img: muriel.png
     openingCode: 7451
     message: "Joyeux Noël Muriel !"
-    gifts: []
+    gifts:
+      - slug: "le-secret-de-kells"
+        name: "Le Secret de Kells"
+        description: "Animation · 2009 · Tomm Moore"
+        link: "https://www.justwatch.com/us/movie/the-secret-of-kells"
+        trailer: "https://www.youtube.com/watch?v=ojpAxVvcTc4"
+        poster: "le-secret-de-kells.jpg"
+        wrap: "wrap-1.png"
+        isOpened: false
 
   - id: victor
     name: Victor
@@ -38,6 +46,14 @@ friends:
         trailer: "https://www.youtube.com/watch?v=NWQH8cMpWTU"
         poster: "scavengers-reign.jpg"
         wrap: "wrap-7.png"
+        isOpened: false
+      - slug: "le-grand-bain"
+        name: "Le Grand Bain"
+        description: "Comédie · 2018 · Gilles Lellouche"
+        link: "https://www.justwatch.com/us/movie/sink-or-swim"
+        trailer: "https://www.youtube.com/watch?v=Je3C1hvUCA8"
+        poster: "le-grand-bain.jpg"
+        wrap: "wrap-4.png"
         isOpened: false
 
   - id: florent
@@ -60,7 +76,15 @@ friends:
     img: youri.png
     openingCode: 3794
     message: "Joyeux Noël Youri !"
-    gifts: []
+    gifts:
+      - slug: "akira"
+        name: "Akira"
+        description: "Anime · 1988 · Katsuhiro Otomo"
+        link: "https://www.justwatch.com/us/movie/akira"
+        trailer: "https://www.youtube.com/watch?v=mIuBGdeNxvQ"
+        poster: "akira.jpg"
+        wrap: "wrap-8.png"
+        isOpened: false
 
   - id: marin
     name: Marin
@@ -82,7 +106,15 @@ friends:
     img: sandrine.svg
     openingCode: 3770
     message: "Joyeux Noël Sandrine !"
-    gifts: []
+    gifts:
+      - slug: "la-cite-des-enfants-perdus"
+        name: "La Cité des enfants perdus"
+        description: "Fantastique · 1995 · Jean-Pierre Jeunet & Marc Caro"
+        link: "https://letterboxd.com/film/the-city-of-lost-children/"
+        trailer: "https://www.youtube.com/watch?v=XZUkwd2a0s8"
+        poster: "la-cite-des-enfants-perdus.jpg"
+        wrap: "wrap-13.png"
+        isOpened: false
 
   - id: sacha
     name: Sacha
@@ -134,7 +166,15 @@ friends:
     img: elodie.svg
     openingCode: 1012
     message: "Joyeux Noël Élodie !"
-    gifts: []
+    gifts:
+      - slug: "kiki-la-petite-sorciere"
+        name: "Kiki la petite sorcière"
+        description: "Animation · 1989 · Hayao Miyazaki"
+        link: "https://www.justwatch.com/us/movie/kikis-delivery-service"
+        trailer: "https://www.youtube.com/watch?v=nu4OX6RKeLY"
+        poster: "kiki-la-petite-sorciere.jpg"
+        wrap: "wrap-10.png"
+        isOpened: false
 
   - id: ayana
     name: Ayana
@@ -164,4 +204,12 @@ friends:
     img: laurene.svg
     openingCode: 8385
     message: "Joyeux Noël Laurène !"
-    gifts: []
+    gifts:
+      - slug: "ernest-et-celestine"
+        name: "Ernest et Célestine"
+        description: "Animation · 2012 · Benjamin Renner"
+        link: "https://www.justwatch.com/us/movie/ernest-and-celestine"
+        trailer: "https://www.youtube.com/watch?v=OzPpnMFCrHY"
+        poster: "ernest-et-celestine.jpg"
+        wrap: "wrap-6.png"
+        isOpened: false
