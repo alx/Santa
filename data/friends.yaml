@@ -72,7 +72,15 @@ friends:
     img: lou.svg
     openingCode: 6721
     message: "Joyeux Noël Lou !"
-    gifts: []
+    gifts:
+      - slug: "the-goonies"
+        name: "Les Goonies"
+        description: "Aventure · 1985 · Steven Spielberg"
+        link: "https://www.justwatch.com/us/movie/the-goonies"
+        trailer: "https://www.youtube.com/watch?v=lYLAGAwcpSQ"
+        poster: "the-goonies.jpg"
+        wrap: "wrap-5.png"
+        isOpened: false
 
   - id: swann
     name: Swann
