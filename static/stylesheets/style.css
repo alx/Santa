@@ -590,3 +590,118 @@ h3 {
     animation: none;
   }
 }
+
+/* ---------- Admin gifts page ---------- */
+
+.admin-page h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.admin-page h2 {
+  margin-top: 2rem;
+  font-size: 1.4rem;
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.admin-table th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-receiver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-receiver:hover {
+  color: var(--gold-soft);
+}
+
+.admin-receiver img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.admin-gift-list,
+.admin-pending-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.admin-gift {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+}
+
+.admin-gift-poster {
+  width: 48px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex: none;
+  background: #12261d;
+}
+
+.admin-gift-desc {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.admin-gift-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.admin-gift-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+}
+
+.admin-empty {
+  color: var(--muted);
+  font-style: italic;
+}

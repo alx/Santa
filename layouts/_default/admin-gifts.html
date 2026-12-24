@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{ $friends := hugo.Data.friends.friends }}
+{{ $pendingDoc := index hugo.Data "pending-gifts" }}
+{{ $pending := slice }}
+{{ if $pendingDoc }}{{ $pending = $pendingDoc.pending_gifts | default slice }}{{ end }}
+{{ $total := 0 }}
+{{ range $friends }}{{ $total = add $total (len .gifts) }}{{ end }}
+<section class="admin-page">
+  <a class="back-link" href="{{ site.Home.RelPermalink }}">← Retour au site</a>
+  <div class="section-heading">
+    <h1>Admin — Liste des cadeaux</h1>
+    <p>{{ $total }} cadeau(x) lié(s) · {{ len $pending }} en attente · {{ len $friends }} destinataires</p>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Destinataire</th>
+          <th>Code</th>
+          <th>Cadeaux</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $friends }}
+        {{ $friend := . }}
+        <tr>
+          <td>
+            <a class="admin-receiver" href="{{ printf "f/%s/" $friend.id | relURL }}">
+              <img src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="" width="36" height="36">
+              <span>{{ $friend.name }}</span>
+            </a>
+          </td>
+          <td><code>{{ $friend.openingCode }}</code></td>
+          <td>
+            {{ if $friend.gifts }}
+            <ul class="admin-gift-list">
+              {{ range $friend.gifts }}
+              <li class="admin-gift">
+                {{ if .poster }}<img class="admin-gift-poster" src="{{ printf "images/posters/%s" .poster | relURL }}" alt="" width="48" height="72">{{ end }}
+                <div>
+                  <strong>{{ .name }}</strong>
+                  {{ with .description }}<span class="admin-gift-desc">{{ . }}</span>{{ end }}
+                  <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }}</span>
+                  <span class="admin-gift-links">
+                    {{ if .trailer }}<a href="{{ .trailer }}" target="_blank" rel="noopener">Trailer</a>{{ end }}
+                    {{ if and .link (ne .link .trailer) }}<a href="{{ .link }}" target="_blank" rel="noopener">Lien</a>{{ end }}
+                  </span>
+                </div>
+              </li>
+              {{ end }}
+            </ul>
+            {{ else }}
+            <span class="admin-empty">Aucun cadeau</span>
+            {{ end }}
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  {{ if $pending }}
+  <h2>En attente d'un destinataire</h2>
+  <ul class="admin-pending-list">
+    {{ range $pending }}
+    <li class="admin-gift">
+      {{ if .poster }}<img class="admin-gift-poster" src="{{ printf "images/posters/%s" .poster | relURL }}" alt="" width="48" height="72">{{ end }}
+      <div>
+        <strong>{{ .name }}</strong>
+        {{ with .description }}<span class="admin-gift-desc">{{ . }}</span>{{ end }}
+        <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }}</span>
+        <span class="admin-gift-links">
+          {{ if .trailer }}<a href="{{ .trailer }}" target="_blank" rel="noopener">Trailer</a>{{ end }}
+          {{ if and .link (ne .link .trailer) }}<a href="{{ .link }}" target="_blank" rel="noopener">Lien</a>{{ end }}
+        </span>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</section>
+{{ end }}

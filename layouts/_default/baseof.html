@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1a14">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="Calendrier de Noël 2026 — découvre ton cadeau.">
+  {{ if .Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
   <link rel="stylesheet" href="{{ "stylesheets/style.css" | relURL }}">
 </head>
 <body>
