@@ -1,0 +1,61 @@
+{{ define "main" }}
+<div id="gifts">
+  <h1>{{ site.Title }}</h1>
+  {{ range hugo.Data.friends.friends }}
+  {{ $friend := . }}
+  <div class="friend_info row" data-friend="{{ $friend.id }}" data-code="{{ $friend.openingCode }}">
+    <div class="col-md-3">
+      <img class="friend-avatar" src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="{{ $friend.name }}" width="100" height="100">
+    </div>
+    <div class="col-md-9">
+      <span class="name">{{ $friend.name }}</span>
+      {{ with $friend.message }}<p class="message">{{ . }}</p>{{ end }}
+    </div>
+    {{ if $friend.gifts }}
+    <div class="col-md-12 gift-zone">
+      <div class="gift-wrapped">
+        {{ range $friend.gifts }}
+        <div class="gift row">
+          <div class="col-md-3">
+            <img src="{{ printf "images/%s" (or .wrap "wrap-0.png") | relURL }}" alt="Cadeau emballé" width="100" height="100">
+          </div>
+          <div class="col-md-9">
+            <p>Un cadeau pour {{ $friend.name }} !</p>
+          </div>
+        </div>
+        {{ end }}
+        <form class="open-gift-form row" autocomplete="off">
+          <div class="col-md-3">
+            <label for="code-{{ $friend.id }}" class="control-label">Code :</label>
+          </div>
+          <div class="col-md-6">
+            <input type="password" inputmode="numeric" id="code-{{ $friend.id }}" class="form-control opening-code" name="openingCode" size="4">
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="btn btn-default">Ouvrir !</button>
+          </div>
+          <div class="col-md-12 code-error text-danger" hidden>Code incorrect.</div>
+        </form>
+      </div>
+      <div class="gift-unwrapped" hidden>
+        {{ range $friend.gifts }}
+        <div class="gift row">
+          <div class="col-md-3">
+            {{ if .img }}
+            <img src="{{ printf "images/%s" .img | relURL }}" alt="{{ .name }}" width="100" height="100">
+            {{ end }}
+          </div>
+          <div class="col-md-9">
+            {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ else }}
+    <div class="col-md-12 gift-empty">🎁 Les cadeaux arrivent bientôt…</div>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

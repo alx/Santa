@@ -1,0 +1,8 @@
+baseURL: https://www.girard-davila.net/xmas-2026/
+locale: fr-fr
+title: "Noël 2026"
+
+disableKinds:
+  - taxonomy
+  - term
+  - rss

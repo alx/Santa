@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.Title }}</title>
+  <link rel="stylesheet" href="{{ "stylesheets/bootstrap.min.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "stylesheets/style.css" | relURL }}">
+</head>
+<body>
+  <div class="container">
+    <div class="row">
+      <div id="tree" class="col-md-6">
+        <img src="{{ "images/tree.jpg" | relURL }}" alt="Sapin de Noël" height="679" width="1024">
+      </div>
+      <div class="col-md-6">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </div>
+  </div>
+  <script src="{{ "javascripts/main.js" | relURL }}"></script>
+</body>
+</html>

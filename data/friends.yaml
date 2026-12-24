@@ -1,0 +1,96 @@
+# Liste des destinataires de Noël 2026.
+#
+# Pour ajouter un cadeau à un destinataire, compléter sa liste `gifts` :
+#   - name: "Nom du cadeau"
+#     link: "https://..."          # lien ouvert quand le cadeau est déballé
+#     img: "gift.png"              # image du cadeau (dans static/images/)
+#     wrap: "wrap-3.png"           # emballage (wrap-0.png à wrap-15.png)
+#     isOpened: false              # true pour l'afficher déjà déballé
+#
+# Le code d'ouverture (openingCode) est demandé au destinataire pour révéler
+# ses cadeaux. Les cadeaux restent emballés tant que le bon code n'est pas saisi.
+
+friends:
+  - id: muriel
+    name: Muriel
+    img: muriel.png
+    openingCode: 7451
+    message: "Joyeux Noël Muriel !"
+    gifts: []
+
+  - id: victor
+    name: Victor
+    img: victor.svg
+    openingCode: 2471
+    message: "Joyeux Noël Victor !"
+    gifts: []
+
+  - id: florent
+    name: Florent
+    img: florent.png
+    openingCode: 5239
+    message: "Joyeux Noël Florent !"
+    gifts: []
+
+  - id: youri
+    name: Youri
+    img: youri.png
+    openingCode: 3794
+    message: "Joyeux Noël Youri !"
+    gifts: []
+
+  - id: marin
+    name: Marin
+    img: marin.svg
+    openingCode: 6029
+    message: "Joyeux Noël Marin !"
+    gifts: []
+
+  - id: sandrine
+    name: Sandrine
+    img: sandrine.svg
+    openingCode: 3770
+    message: "Joyeux Noël Sandrine !"
+    gifts: []
+
+  - id: sacha
+    name: Sacha
+    img: sacha.svg
+    openingCode: 2299
+    message: "Joyeux Noël Sacha !"
+    gifts: []
+
+  - id: lou
+    name: Lou
+    img: lou.svg
+    openingCode: 6721
+    message: "Joyeux Noël Lou !"
+    gifts: []
+
+  - id: swann
+    name: Swann
+    img: swann.png
+    openingCode: 5175
+    message: "Joyeux Noël Swann !"
+    gifts: []
+
+  - id: elodie
+    name: Élodie
+    img: elodie.svg
+    openingCode: 1012
+    message: "Joyeux Noël Élodie !"
+    gifts: []
+
+  - id: ayana
+    name: Ayana
+    img: ayana.svg
+    openingCode: 7903
+    message: "Joyeux Noël Ayana !"
+    gifts: []
+
+  - id: laurene
+    name: Laurène
+    img: laurene.svg
+    openingCode: 8385
+    message: "Joyeux Noël Laurène !"
+    gifts: []
