@@ -1,61 +1,35 @@
 {{ define "main" }}
-<div id="gifts">
-  <h1>{{ site.Title }}</h1>
-  {{ range hugo.Data.friends.friends }}
-  {{ $friend := . }}
-  <div class="friend_info row" data-friend="{{ $friend.id }}" data-code="{{ $friend.openingCode }}">
-    <div class="col-md-3">
-      <img class="friend-avatar" src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="{{ $friend.name }}" width="100" height="100">
-    </div>
-    <div class="col-md-9">
-      <span class="name">{{ $friend.name }}</span>
-      {{ with $friend.message }}<p class="message">{{ . }}</p>{{ end }}
-    </div>
-    {{ if $friend.gifts }}
-    <div class="col-md-12 gift-zone">
-      <div class="gift-wrapped">
-        {{ range $friend.gifts }}
-        <div class="gift row">
-          <div class="col-md-3">
-            <img src="{{ printf "images/%s" (or .wrap "wrap-0.png") | relURL }}" alt="Cadeau emballé" width="100" height="100">
-          </div>
-          <div class="col-md-9">
-            <p>Un cadeau pour {{ $friend.name }} !</p>
-          </div>
-        </div>
-        {{ end }}
-        <form class="open-gift-form row" autocomplete="off">
-          <div class="col-md-3">
-            <label for="code-{{ $friend.id }}" class="control-label">Code :</label>
-          </div>
-          <div class="col-md-6">
-            <input type="password" inputmode="numeric" id="code-{{ $friend.id }}" class="form-control opening-code" name="openingCode" size="4">
-          </div>
-          <div class="col-md-3">
-            <button type="submit" class="btn btn-default">Ouvrir !</button>
-          </div>
-          <div class="col-md-12 code-error text-danger" hidden>Code incorrect.</div>
-        </form>
-      </div>
-      <div class="gift-unwrapped" hidden>
-        {{ range $friend.gifts }}
-        <div class="gift row">
-          <div class="col-md-3">
-            {{ if .img }}
-            <img src="{{ printf "images/%s" .img | relURL }}" alt="{{ .name }}" width="100" height="100">
-            {{ end }}
-          </div>
-          <div class="col-md-9">
-            {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}
-          </div>
-        </div>
-        {{ end }}
-      </div>
-    </div>
-    {{ else }}
-    <div class="col-md-12 gift-empty">🎁 Les cadeaux arrivent bientôt…</div>
-    {{ end }}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Noël 2026</p>
+    <h1>Le calendrier des cadeaux</h1>
+    <p class="lead">Choisis ton nom ou scanne ton QR code personnel pour découvrir ton cadeau.</p>
   </div>
-  {{ end }}
-</div>
+  <div class="hero-art">
+    <img src="{{ "images/tree.jpg" | relURL }}" alt="Sapin de Noël" width="1024" height="679">
+  </div>
+</section>
+
+<section class="receiver-list" aria-labelledby="receivers-title">
+  <div class="section-heading">
+    <h2 id="receivers-title">Les destinataires</h2>
+    <p>{{ len hugo.Data.friends.friends }} personnes · 2026</p>
+  </div>
+  <ul class="receiver-grid">
+    {{ range hugo.Data.friends.friends }}
+    {{ $friend := . }}
+    {{ $hasGifts := gt (len $friend.gifts) 0 }}
+    <li>
+      <a class="receiver-card" href="{{ printf "f/%s/" $friend.id | relURL }}">
+        <img class="receiver-avatar" src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="" width="96" height="96" loading="lazy">
+        <span class="receiver-name">{{ $friend.name }}</span>
+        {{ with $friend.message }}<span class="receiver-message">{{ . }}</span>{{ end }}
+        <span class="receiver-status {{ if $hasGifts }}status-ready{{ else }}status-waiting{{ end }}">
+          {{ if $hasGifts }}🎁 Cadeau à ouvrir{{ else }}⏳ Cadeau bientôt{{ end }}
+        </span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
 {{ end }}

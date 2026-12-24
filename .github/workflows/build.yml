@@ -27,3 +27,5 @@ jobs:
           grep -q '/xmas-2026/images/tree.jpg' public/index.html
           grep -q 'Muriel' public/index.html
           grep -q 'Laurène' public/index.html
+          test -f public/f/muriel/index.html
+          test -f public/qr/muriel.png

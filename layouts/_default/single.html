@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{ $friend := .Params.friend }}
+{{ $hasGifts := gt (len $friend.gifts) 0 }}
+<article class="receiver-page" data-friend="{{ $friend.id }}" data-code="{{ $friend.openingCode }}">
+  <a class="back-link" href="{{ site.Home.RelPermalink }}">← Tous les cadeaux</a>
+
+  <div class="receiver-hero">
+    <img class="receiver-avatar receiver-avatar-large" src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="{{ $friend.name }}" width="140" height="140">
+    <p class="eyebrow">Noël 2026</p>
+    <h1>{{ $friend.name }}</h1>
+    {{ with $friend.message }}<p class="receiver-message">{{ . }}</p>{{ end }}
+  </div>
+
+  {{ if $hasGifts }}
+  <div class="gift-zone">
+    <div class="gift-wrapped">
+      <h2 class="gift-heading">Ton cadeau est emballé 🎁</h2>
+      <div class="gift-grid">
+        {{ range $friend.gifts }}
+        <div class="gift-card gift-card-wrapped">
+          <img src="{{ printf "images/%s" (or .wrap "wrap-0.png") | relURL }}" alt="Cadeau emballé" width="120" height="120">
+          <p>Cadeau emballé</p>
+        </div>
+        {{ end }}
+      </div>
+      <form class="open-gift-form" autocomplete="off">
+        <label for="code-{{ $friend.id }}">Entre ton code pour ouvrir ton cadeau</label>
+        <div class="code-row">
+          <input type="password" inputmode="numeric" id="code-{{ $friend.id }}" class="opening-code" name="openingCode" size="4" placeholder="••••" aria-describedby="code-error-{{ $friend.id }}">
+          <button type="submit" class="btn-open">Ouvrir !</button>
+        </div>
+        <p class="code-error" id="code-error-{{ $friend.id }}" role="alert" hidden>Code incorrect, réessaie.</p>
+      </form>
+    </div>
+
+    <div class="gift-unwrapped" hidden>
+      <h2 class="gift-heading" tabindex="-1">🎉 Joyeux Noël {{ $friend.name }} !</h2>
+      <div class="gift-grid">
+        {{ range $friend.gifts }}
+        <div class="gift-card gift-card-unwrapped">
+          {{ if .img }}<img src="{{ printf "images/%s" .img | relURL }}" alt="{{ .name }}" width="120" height="120">{{ end }}
+          <h3>{{ .name }}</h3>
+          {{ if .link }}<a class="gift-link" href="{{ .link }}" target="_blank" rel="noopener">Ouvrir le lien →</a>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+  {{ else }}
+  <div class="empty-gift">
+    <span class="empty-gift-icon" aria-hidden="true">🎁</span>
+    <p>Ton cadeau arrive bientôt…</p>
+    <p class="empty-gift-sub">Reviens un peu plus tard !</p>
+  </div>
+  {{ end }}
+</article>
+{{ end }}

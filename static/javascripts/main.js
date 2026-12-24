@@ -1,7 +1,7 @@
 (function () {
   var STORAGE_PREFIX = 'santa-2026-opened-';
 
-  document.querySelectorAll('.friend_info').forEach(function (card) {
+  document.querySelectorAll('.receiver-page[data-friend]').forEach(function (card) {
     var friendId = card.getAttribute('data-friend');
     var openingCode = card.getAttribute('data-code');
     var zone = card.querySelector('.gift-zone');
@@ -13,9 +13,15 @@
     var error = zone.querySelector('.code-error');
     var storageKey = STORAGE_PREFIX + friendId;
 
-    function reveal() {
+    function reveal(moveFocus) {
       if (wrapped) wrapped.hidden = true;
-      if (unwrapped) unwrapped.hidden = false;
+      if (unwrapped) {
+        unwrapped.hidden = false;
+        if (moveFocus) {
+          var heading = unwrapped.querySelector('h2');
+          if (heading) heading.focus({ preventScroll: false });
+        }
+      }
     }
 
     function isStoredOpened() {
@@ -34,7 +40,7 @@
       }
     }
 
-    if (isStoredOpened()) reveal();
+    if (isStoredOpened()) reveal(false);
 
     if (!form) return;
 
@@ -46,7 +52,7 @@
 
       if (value === String(openingCode)) {
         storeOpened();
-        reveal();
+        reveal(true);
       } else {
         if (error) error.hidden = false;
         input.value = '';

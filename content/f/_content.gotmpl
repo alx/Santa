@@ -1,0 +1,8 @@
+{{ range hugo.Data.friends.friends }}
+  {{ $.AddPage (dict
+    "path" .id
+    "title" .name
+    "kind" "page"
+    "params" (dict "friend" .)
+  ) }}
+{{ end }}

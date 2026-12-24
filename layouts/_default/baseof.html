@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ site.Title }}</title>
-  <link rel="stylesheet" href="{{ "stylesheets/bootstrap.min.css" | relURL }}">
+  <meta name="theme-color" content="#0b1a14">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="Calendrier de Noël 2026 — découvre ton cadeau.">
   <link rel="stylesheet" href="{{ "stylesheets/style.css" | relURL }}">
 </head>
 <body>
-  <div class="container">
-    <div class="row">
-      <div id="tree" class="col-md-6">
-        <img src="{{ "images/tree.jpg" | relURL }}" alt="Sapin de Noël" height="679" width="1024">
-      </div>
-      <div class="col-md-6">
-        {{ block "main" . }}{{ end }}
-      </div>
-    </div>
-  </div>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <span class="brand-icon" aria-hidden="true">🎄</span>
+      <span>Noël 2026</span>
+    </a>
+  </header>
+  <main id="main" class="page">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    <p>Joyeux Noël · Girard-Davila</p>
+  </footer>
   <script src="{{ "javascripts/main.js" | relURL }}"></script>
 </body>
 </html>
