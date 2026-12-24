@@ -21,3 +21,11 @@ pending_gifts:
     poster: "scavengers-reign.jpg"
     wrap: "wrap-7.png"
     isOpened: false
+  - slug: castaway-on-the-moon
+    name: "Castaway on the Moon"
+    description: "Comédie dramatique sud-coréenne"
+    link: "https://www.justwatch.com/us/movie/castaway-on-the-moon"
+    trailer: "https://www.youtube.com/watch?v=y0_LkbTDTSk"
+    poster: "castaway-on-the-moon.jpg"
+    wrap: "wrap-12.png"
+    isOpened: false
