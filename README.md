@@ -37,18 +37,36 @@ friends:
     openingCode: 7451        # code the receiver enters to open gifts
     message: "Joyeux Noël Muriel !"
     gifts:
-      - name: "Un livre"
-        link: "https://example.com/book"
-        img: "gift.png"      # file in static/images/
-        wrap: "wrap-3.png"   # wrap-0.png … wrap-15.png
+      - slug: "scavengers-reign"
+        name: "Scavengers Reign"
+        description: "Science-fiction animation"
+        link: "https://www.max.com/shows/scavengers-reign/..."
+        trailer: "https://www.youtube.com/watch?v=NWQH8cMpWTU"
+        poster: "scavengers-reign.jpg"  # static/images/posters/
+        wrap: "wrap-7.png"              # wrap-0.png … wrap-15.png
         isOpened: false
 ```
 
 A receiver with an empty `gifts` list shows "Ton cadeau arrive bientôt…".
 Once a gift is added, the receiver's page shows the wrapped gift(s) and a code
-form; the correct code reveals the gift(s) and remembers the opened state in
-the browser's `localStorage`. Adding a friend to `data/friends.yaml` creates a
+form; the correct code reveals the gift(s) with their cinema poster, title,
+trailer link and external link, and remembers the opened state in the
+browser's `localStorage`. Adding a friend to `data/friends.yaml` creates a
 page at `/f/<id>/` on the next build.
+
+Every gift must have a unique `slug`, a `trailer` URL and a local `poster` in
+`static/images/posters/`. Gifts are nested under their receiver (the parent
+friend's `id`), so each gift is linked to exactly one receiver and appears on
+that receiver's `/f/<id>/` page. Items waiting to be assigned to a receiver
+live in `data/pending-gifts.yaml` and are moved into the chosen friend's
+`gifts:` list once known. Media sources are recorded in
+`docs/gift-media-sources.md`.
+
+Validate gift data locally (also run in CI):
+
+```bash
+python3 scripts/validate_gifts.py
+```
 
 The receiver list for 2026 lives in `data/friends.yaml`. Friend photos are in
 `static/images/friends/`; missing photos currently use generated SVG initial

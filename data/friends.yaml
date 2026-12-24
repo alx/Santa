@@ -1,11 +1,18 @@
 # Liste des destinataires de Noël 2026.
 #
 # Pour ajouter un cadeau à un destinataire, compléter sa liste `gifts` :
-#   - name: "Nom du cadeau"
+#   - slug: "nom-du-cadeau"        # id unique (minuscules, tirets)
+#     name: "Nom du cadeau"
+#     description: "Science-fiction animation"  # optionnel, affiché sur la carte
 #     link: "https://..."          # lien ouvert quand le cadeau est déballé
-#     img: "gift.png"              # image du cadeau (dans static/images/)
+#     trailer: "https://..."       # bande-annonce officielle
+#     poster: "nom-du-cadeau.jpg"  # affiche dans static/images/posters/
 #     wrap: "wrap-3.png"           # emballage (wrap-0.png à wrap-15.png)
 #     isOpened: false              # true pour l'afficher déjà déballé
+#
+# Chaque cadeau est imbriqué sous son destinataire : le destinataire est le
+# parent `friends[].id`, donc chaque cadeau appartient à un seul destinataire
+# et apparaît sur sa page /f/<id>/.
 #
 # Le code d'ouverture (openingCode) est demandé au destinataire pour révéler
 # ses cadeaux. Les cadeaux restent emballés tant que le bon code n'est pas saisi.

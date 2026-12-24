@@ -370,9 +370,32 @@ h3 {
   font-size: 1.15rem;
 }
 
+.gift-poster {
+  width: min(100%, 180px);
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.gift-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.gift-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
 .gift-link {
   display: inline-block;
-  margin-top: 0.25rem;
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
   background: var(--gold);
@@ -384,6 +407,17 @@ h3 {
 .gift-link:hover {
   background: #fff;
   color: #1a1405;
+}
+
+.gift-link-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--gold-soft);
+}
+
+.gift-link-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
 }
 
 .open-gift-form {

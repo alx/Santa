@@ -38,9 +38,17 @@
       <div class="gift-grid">
         {{ range $friend.gifts }}
         <div class="gift-card gift-card-unwrapped">
-          {{ if .img }}<img src="{{ printf "images/%s" .img | relURL }}" alt="{{ .name }}" width="120" height="120">{{ end }}
+          {{ if .poster }}
+          <img class="gift-poster" src="{{ printf "images/posters/%s" .poster | relURL }}" alt="Affiche de {{ .name }}" width="180" height="270" loading="lazy">
+          {{ else if .img }}
+          <img class="gift-image" src="{{ printf "images/%s" .img | relURL }}" alt="{{ .name }}" width="120" height="120">
+          {{ end }}
           <h3>{{ .name }}</h3>
-          {{ if .link }}<a class="gift-link" href="{{ .link }}" target="_blank" rel="noopener">Ouvrir le lien →</a>{{ end }}
+          {{ with .description }}<p class="gift-description">{{ . }}</p>{{ end }}
+          <div class="gift-actions">
+            {{ if .trailer }}<a class="gift-link" href="{{ .trailer }}" target="_blank" rel="noopener">▶ Bande-annonce</a>{{ end }}
+            {{ if .link }}<a class="gift-link gift-link-secondary" href="{{ .link }}" target="_blank" rel="noopener">Ouvrir le lien →</a>{{ end }}
+          </div>
         </div>
         {{ end }}
       </div>

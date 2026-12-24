@@ -1,0 +1,23 @@
+# Gift items waiting to be linked to a receiver.
+# Once the receiver is known, move the entry into that friend's `gifts:` list
+# in data/friends.yaml (keeping the same fields) and remove it here.
+#
+# Gift schema:
+#   slug: unique short id (lowercase, hyphens)
+#   name: item title
+#   description: short genre/note shown on the unwrapped card
+#   link: external link opened from the unwrapped gift
+#   trailer: official trailer URL
+#   poster: filename in static/images/posters/
+#   wrap: wrap-0.png … wrap-15.png
+#   isOpened: false
+
+pending_gifts:
+  - slug: scavengers-reign
+    name: "Scavengers Reign"
+    description: "Science-fiction animation"
+    link: "https://www.max.com/shows/scavengers-reign/50c8ce6d-088c-42d9-9147-d1b19b1289d4"
+    trailer: "https://www.youtube.com/watch?v=NWQH8cMpWTU"
+    poster: "scavengers-reign.jpg"
+    wrap: "wrap-7.png"
+    isOpened: false
