@@ -109,7 +109,15 @@ friends:
     img: ayana.svg
     openingCode: 7903
     message: "Joyeux Noël Ayana !"
-    gifts: []
+    gifts:
+      - slug: "le-peuple-loup"
+        name: "Le Peuple Loup"
+        description: "Animation · 2020 · Tomm Moore & Ross Stewart"
+        link: "https://www.justwatch.com/us/movie/wolfwalkers"
+        trailer: "https://www.youtube.com/watch?v=5Q4bkSBiTaQ"
+        poster: "le-peuple-loup.jpg"
+        wrap: "wrap-14.png"
+        isOpened: false
 
   - id: laurene
     name: Laurène
