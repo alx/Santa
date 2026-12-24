@@ -89,7 +89,15 @@ friends:
     img: sacha.svg
     openingCode: 2299
     message: "Joyeux Noël Sacha !"
-    gifts: []
+    gifts:
+      - slug: "death-note"
+        name: "Death Note"
+        description: "Anime · 2006 · VOSTFR"
+        link: "https://www.justwatch.com/us/tv-show/death-note"
+        trailer: "https://www.youtube.com/watch?v=m3tguVFUreU"
+        poster: "death-note.jpg"
+        wrap: "wrap-2.png"
+        isOpened: false
 
   - id: lou
     name: Lou
@@ -111,7 +119,15 @@ friends:
     img: swann.png
     openingCode: 5175
     message: "Joyeux Noël Swann !"
-    gifts: []
+    gifts:
+      - slug: "marble-sculpting-robots"
+        name: "Robots sculpt marble in Italy"
+        description: "Reportage · 60 Minutes (2024)"
+        link: "https://youtu.be/_VlkMuo2Zcs"
+        trailer: "https://youtu.be/_VlkMuo2Zcs"
+        poster: "marble-sculpting-robots.jpg"
+        wrap: "wrap-3.png"
+        isOpened: false
 
   - id: elodie
     name: Élodie
