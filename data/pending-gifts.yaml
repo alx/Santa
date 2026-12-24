@@ -13,22 +13,6 @@
 #   isOpened: false
 
 pending_gifts:
-  - slug: scavengers-reign
-    name: "Scavengers Reign"
-    description: "Science-fiction animation"
-    link: "https://www.max.com/shows/scavengers-reign/50c8ce6d-088c-42d9-9147-d1b19b1289d4"
-    trailer: "https://www.youtube.com/watch?v=NWQH8cMpWTU"
-    poster: "scavengers-reign.jpg"
-    wrap: "wrap-7.png"
-    isOpened: false
-  - slug: castaway-on-the-moon
-    name: "Castaway on the Moon"
-    description: "Comédie dramatique sud-coréenne"
-    link: "https://www.justwatch.com/us/movie/castaway-on-the-moon"
-    trailer: "https://www.youtube.com/watch?v=y0_LkbTDTSk"
-    poster: "castaway-on-the-moon.jpg"
-    wrap: "wrap-12.png"
-    isOpened: false
   - slug: marble-sculpting-robots
     name: "Robots sculpt marble in Italy"
     description: "Reportage · 60 Minutes (2024)"
