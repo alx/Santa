@@ -31,7 +31,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=ojpAxVvcTc4"
         poster: "le-secret-de-kells.jpg"
         wrap: "wrap-1.png"
-        isOpened: false
+        isOpened: true
 
   - id: victor
     name: Victor
@@ -46,7 +46,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=NWQH8cMpWTU"
         poster: "scavengers-reign.jpg"
         wrap: "wrap-7.png"
-        isOpened: false
+        isOpened: true
       - slug: "le-grand-bain"
         name: "Le Grand Bain"
         description: "Comédie · 2018 · Gilles Lellouche"
@@ -54,7 +54,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=Je3C1hvUCA8"
         poster: "le-grand-bain.jpg"
         wrap: "wrap-4.png"
-        isOpened: false
+        isOpened: true
 
   - id: florent
     name: Florent
@@ -69,7 +69,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=y0_LkbTDTSk"
         poster: "castaway-on-the-moon.jpg"
         wrap: "wrap-12.png"
-        isOpened: false
+        isOpened: true
 
   - id: youri
     name: Youri
@@ -84,7 +84,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=mIuBGdeNxvQ"
         poster: "akira.jpg"
         wrap: "wrap-8.png"
-        isOpened: false
+        isOpened: true
 
   - id: marin
     name: Marin
@@ -99,7 +99,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=XZG1FzyB8DI"
         poster: "into-the-wild.jpg"
         wrap: "wrap-9.png"
-        isOpened: false
+        isOpened: true
 
   - id: sandrine
     name: Sandrine
@@ -114,7 +114,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=XZUkwd2a0s8"
         poster: "la-cite-des-enfants-perdus.jpg"
         wrap: "wrap-13.png"
-        isOpened: false
+        isOpened: true
 
   - id: sacha
     name: Sacha
@@ -129,7 +129,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=m3tguVFUreU"
         poster: "death-note.jpg"
         wrap: "wrap-2.png"
-        isOpened: false
+        isOpened: true
 
   - id: lou
     name: Lou
@@ -144,7 +144,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=lYLAGAwcpSQ"
         poster: "the-goonies.jpg"
         wrap: "wrap-5.png"
-        isOpened: false
+        isOpened: true
 
   - id: swann
     name: Swann
@@ -159,7 +159,7 @@ friends:
         trailer: "https://youtu.be/_VlkMuo2Zcs"
         poster: "marble-sculpting-robots.jpg"
         wrap: "wrap-3.png"
-        isOpened: false
+        isOpened: true
 
   - id: elodie
     name: Élodie
@@ -174,7 +174,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=nu4OX6RKeLY"
         poster: "kiki-la-petite-sorciere.jpg"
         wrap: "wrap-10.png"
-        isOpened: false
+        isOpened: true
 
   - id: ayana
     name: Ayana
@@ -189,7 +189,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=5Q4bkSBiTaQ"
         poster: "le-peuple-loup.jpg"
         wrap: "wrap-14.png"
-        isOpened: false
+        isOpened: true
       - slug: "le-chant-de-la-mer"
         name: "Le Chant de la Mer"
         description: "Animation · 2014 · Tomm Moore"
@@ -197,7 +197,7 @@ friends:
         trailer: "https://www.youtube.com/watch?v=EjbEgXaEG8U"
         poster: "le-chant-de-la-mer.jpg"
         wrap: "wrap-11.png"
-        isOpened: false
+        isOpened: true
 
   - id: laurene
     name: Lorraine
@@ -212,4 +212,4 @@ friends:
         trailer: "https://www.youtube.com/watch?v=OzPpnMFCrHY"
         poster: "ernest-et-celestine.jpg"
         wrap: "wrap-6.png"
-        isOpened: false
+        isOpened: true

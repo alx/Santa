@@ -19,13 +19,15 @@
     {{ range hugo.Data.friends.friends }}
     {{ $friend := . }}
     {{ $hasGifts := gt (len $friend.gifts) 0 }}
+    {{ $allOpened := $hasGifts }}
+    {{ range $friend.gifts }}{{ if not .isOpened }}{{ $allOpened = false }}{{ end }}{{ end }}
     <li>
       <a class="receiver-card" href="{{ printf "f/%s/" $friend.id | relURL }}">
         <img class="receiver-avatar" src="{{ printf "images/friends/%s" $friend.img | relURL }}" alt="" width="96" height="96" loading="lazy">
         <span class="receiver-name">{{ $friend.name }}</span>
         {{ with $friend.message }}<span class="receiver-message">{{ . }}</span>{{ end }}
-        <span class="receiver-status {{ if $hasGifts }}status-ready{{ else }}status-waiting{{ end }}">
-          {{ if $hasGifts }}🎁 Cadeau à ouvrir{{ else }}⏳ Cadeau bientôt{{ end }}
+        <span class="receiver-status {{ if not $hasGifts }}status-waiting{{ else if $allOpened }}status-opened{{ else }}status-ready{{ end }}">
+          {{ if not $hasGifts }}⏳ Cadeau bientôt{{ else if $allOpened }}🎉 Cadeau ouvert{{ else }}🎁 Cadeau à ouvrir{{ end }}
         </span>
       </a>
     </li>

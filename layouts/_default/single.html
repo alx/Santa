@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $friend := .Params.friend }}
 {{ $hasGifts := gt (len $friend.gifts) 0 }}
+{{ $allOpened := $hasGifts }}
+{{ range $friend.gifts }}{{ if not .isOpened }}{{ $allOpened = false }}{{ end }}{{ end }}
 <article class="receiver-page" data-friend="{{ $friend.id }}" data-code="{{ $friend.openingCode }}">
   <a class="back-link" href="{{ site.Home.RelPermalink }}">← Tous les cadeaux</a>
 
@@ -13,7 +15,7 @@
 
   {{ if $hasGifts }}
   <div class="gift-zone">
-    <div class="gift-wrapped">
+    <div class="gift-wrapped"{{ if $allOpened }} hidden{{ end }}>
       <h2 class="gift-heading">Ton cadeau est emballé 🎁</h2>
       <div class="gift-grid">
         {{ range $friend.gifts }}
@@ -33,7 +35,7 @@
       </form>
     </div>
 
-    <div class="gift-unwrapped" hidden>
+    <div class="gift-unwrapped"{{ if not $allOpened }} hidden{{ end }}>
       <h2 class="gift-heading" tabindex="-1">🎉 Joyeux Noël {{ $friend.name }} !</h2>
       <div class="gift-grid">
         {{ range $friend.gifts }}

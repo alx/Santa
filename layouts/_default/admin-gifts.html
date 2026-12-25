@@ -41,7 +41,7 @@
                 <div>
                   <strong>{{ .name }}</strong>
                   {{ with .description }}<span class="admin-gift-desc">{{ . }}</span>{{ end }}
-                  <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }}</span>
+                  <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }} · {{ if .isOpened }}ouvert{{ else }}emballé{{ end }}</span>
                   <span class="admin-gift-links">
                     {{ if .trailer }}<a href="{{ .trailer }}" target="_blank" rel="noopener">Trailer</a>{{ end }}
                     {{ if and .link (ne .link .trailer) }}<a href="{{ .link }}" target="_blank" rel="noopener">Lien</a>{{ end }}
@@ -69,7 +69,7 @@
       <div>
         <strong>{{ .name }}</strong>
         {{ with .description }}<span class="admin-gift-desc">{{ . }}</span>{{ end }}
-        <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }}</span>
+        <span class="admin-gift-meta">slug: {{ .slug }} · wrap: {{ .wrap }} · {{ if .isOpened }}ouvert{{ else }}emballé{{ end }}</span>
         <span class="admin-gift-links">
           {{ if .trailer }}<a href="{{ .trailer }}" target="_blank" rel="noopener">Trailer</a>{{ end }}
           {{ if and .link (ne .link .trailer) }}<a href="{{ .link }}" target="_blank" rel="noopener">Lien</a>{{ end }}

@@ -270,6 +270,12 @@ h3 {
   color: var(--muted);
 }
 
+.status-opened {
+  background: rgba(63, 143, 104, 0.18);
+  border: 1px solid rgba(63, 143, 104, 0.5);
+  color: #b7ecd0;
+}
+
 /* ---------- Receiver page ---------- */
 
 .receiver-page {
