@@ -200,10 +200,10 @@ friends:
         isOpened: false
 
   - id: laurene
-    name: Laurène
+    name: Lorraine
     img: laurene.svg
     openingCode: 8385
-    message: "Joyeux Noël Laurène !"
+    message: "Joyeux Noël Lorraine !"
     gifts:
       - slug: "ernest-et-celestine"
         name: "Ernest et Célestine"
